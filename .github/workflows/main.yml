@@ -39,7 +39,10 @@ jobs:
           cp /github/home/.config/godot/editor_settings-4.3.tres /root/.config/godot/editor_settings-4.3.tres || true
           cp /github/home/.config/godot/editor_settings-4.3.tres ~/.config/godot/editor_settings-4.3.tres || true
           printf '; Engine configuration file.\nconfig_version=5\n\n[application]\nconfig/name="Editor Settings"\n\n[editor_settings]\nandroid/java_sdk_path="%s"\nandroid/android_sdk_path="/usr/lib/android-sdk"\n' "$(dirname $(dirname $(readlink -f $(which java))))" > ~/.config/godot/editor_settings-4.3.tres
-          godot --headless --export-debug "Android" build/game.apk
+          echo "HOME=$HOME"
+        ls -la ~/.config/godot/
+        cat ~/.config/godot/editor_settings-4.3.tres
+        godot --headless --export-debug "Android" build/game.apk
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
