@@ -356,6 +356,12 @@ func _correct_window_size() -> void:
 
  func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
+		var click := InputEventMouseButton.new()
+		click.position = event.position
+		click.global_position = event.position
+		click.button_index = MouseButton.MOUSE_BUTTON_LEFT
+		click.pressed = event.pressed
+		Input.parse_input_event(click)
 		for action in [&"ui_accept", &"menu_accept"]:
 			var e := InputEventAction.new()
 			e.action = action
