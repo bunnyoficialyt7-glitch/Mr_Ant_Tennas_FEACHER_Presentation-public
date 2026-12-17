@@ -30,7 +30,14 @@ func _ready() -> void:
 	
 	SettingsManager.load_values()
 	SettingsManager.load_keybinds()
-	SaveManager.load()
+		SaveManager.load()
+
+	var debug := Label.new()
+	debug.name = "DEBUG_TOQUE"
+	debug.text = "SI VES ESTO EL CODIGO SI CORRE"
+	debug.position = Vector2(50, 50)
+	debug.scale = Vector2(3, 3)
+	add_child(debug)
 
 func changed_contoller(device: int, connected: bool):
 	if connected or !Input.get_connected_joypads().front():
