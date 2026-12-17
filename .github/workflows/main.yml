@@ -38,7 +38,6 @@ jobs:
           mkdir -p /root/.config/godot
           cp /github/home/.config/godot/editor_settings-4.3.tres /root/.config/godot/editor_settings-4.3.tres || true
           cp /github/home/.config/godot/editor_settings-4.3.tres ~/.config/godot/editor_settings-4.3.tres || true
-          godot --headless --export-debug ...
           godot --headless --export-debug "Android" build/game.apk
       - uses: actions/upload-artifact@v4
         with:
