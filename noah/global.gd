@@ -32,12 +32,7 @@ func _ready() -> void:
 	SettingsManager.load_keybinds()
 		SaveManager.load()
 
-	var debug := Label.new()
-	debug.name = "DEBUG_TOQUE"
-	debug.text = "SI VES ESTO EL CODIGO SI CORRE"
-	debug.position = Vector2(50, 50)
-	debug.scale = Vector2(3, 3)
-	add_child(debug)
+		_copy_mod_to_user()
 
 func changed_contoller(device: int, connected: bool):
 	if connected or !Input.get_connected_joypads().front():
@@ -374,3 +369,27 @@ func _correct_window_size() -> void:
 			e.action = action
 			e.pressed = event.pressed
 			Input.parse_input_event(e)
+
+func _copy_mod_to_user() -> void:
+	var src := "res://deltamod"
+	var dst := "user://mods/deltamod"
+	if DirAccess.dir_exists_absolute(dst):
+		return
+	_copy_folder(src, dst)
+
+func _copy_folder(src: String, dst: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dst)
+	var dir := DirAccess.open(src)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var file := dir.get_next()
+	while file != "":
+		if file != "." and file != "..":
+			var s := src + "/" + file
+			var d := dst + "/" + file
+			if DirAccess.dir_exists_absolute(s):
+				_copy_folder(s, d)
+			else:
+				DirAccess.copy_absolute(s, d)
+		file = dir.get_next()
