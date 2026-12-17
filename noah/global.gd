@@ -354,11 +354,10 @@ func _correct_window_size() -> void:
 		get_window().size *= DisplayServer.screen_get_scale()
 	get_window().move_to_center()
 
-func _input(event: InputEvent) -> void:
+ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		if event.pressed:
-			Input.action_press(&"ui_accept")
-			Input.action_press(&"menu_accept")
-		else:
-			Input.action_release(&"ui_accept")
-			Input.action_release(&"menu_accept")
+		for action in [&"ui_accept", &"menu_accept"]:
+			var e := InputEventAction.new()
+			e.action = action
+			e.pressed = event.pressed
+			Input.parse_input_event(e)
