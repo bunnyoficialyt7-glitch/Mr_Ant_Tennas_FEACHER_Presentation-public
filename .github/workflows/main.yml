@@ -39,6 +39,7 @@ jobs:
           cp /github/home/.config/godot/editor_settings-4.5.tres /root/.config/godot/editor_settings-4.5.tres || true
           cp /github/home/.config/godot/editor_settings-4.5.tres ~/.config/godot/editor_settings-4.5.tres || true
           export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+          godot --headless --import
           godot --headless --export-debug "Android" build/game.apk
       - uses: actions/upload-artifact@v4
         with:
