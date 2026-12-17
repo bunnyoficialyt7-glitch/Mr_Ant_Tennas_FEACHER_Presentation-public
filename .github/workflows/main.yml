@@ -28,7 +28,7 @@ jobs:
           ANDROID_SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}
           if [ ! -d "$ANDROID_SDK" ]; then ANDROID_SDK=/usr/lib/android-sdk; fi
           echo "ANDROID_SDK: $ANDROID_SDK"
-          printf '[application]\nconfig/name="Godot"\n[editor_settings]\nandroid/java_sdk_path="%s"\nandroid/android_sdk_path="%s"\nandroid/debug_keystore="%s/debug.keystore"\n' "$JAVA_PATH" "$ANDROID_SDK" "$GITHUB_WORKSPACE" > ~/.config/godot/editor_settings-4.tres
+          printf '; Engine configuration file.\nconfig_version=5\n\n[application]\nconfig/name="Editor Settings"\n\n[editor_settings]\nandroid/java_sdk_path="%s"\nandroid/android_sdk_path="%s"\nandroid/debug_keystore="%s/debug.keystore"\n' "$JAVA_PATH" "$ANDROID_SDK" "$GITHUB_WORKSPACE" > ~/.config/godot/editor_settings-4.tres
           cat ~/.config/godot/editor_settings-4.tres
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 || true
           ls -l debug.keystore
