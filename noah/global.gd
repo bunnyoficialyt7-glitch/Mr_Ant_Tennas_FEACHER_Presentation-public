@@ -371,8 +371,8 @@ func _input(event: InputEvent) -> void:
 			Input.parse_input_event(e)
 
 func _copy_mod_to_user() -> void:
-	var src := "res://deltamod"
-	var dst := "user://mods/deltamod"
+	var src := ProjectSettings.globalize_path("res://deltamod")
+	var dst := ProjectSettings.globalize_path("user://mods/deltamod")
 	if DirAccess.dir_exists_absolute(dst):
 		return
 	_copy_folder(src, dst)
