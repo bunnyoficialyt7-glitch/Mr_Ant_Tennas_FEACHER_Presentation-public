@@ -30,9 +30,9 @@ func _ready() -> void:
 	
 	SettingsManager.load_values()
 	SettingsManager.load_keybinds()
-		SaveManager.load()
+	SaveManager.load()
 
-		_copy_mod_to_user()
+	_copy_mod_to_user()
 
 func changed_contoller(device: int, connected: bool):
 	if connected or !Input.get_connected_joypads().front():
@@ -356,7 +356,7 @@ func _correct_window_size() -> void:
 		get_window().size *= DisplayServer.screen_get_scale()
 	get_window().move_to_center()
 
- func _input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var click := InputEventMouseButton.new()
 		click.position = event.position
