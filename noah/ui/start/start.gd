@@ -17,7 +17,7 @@ var selected: int = -1
 func _ready() -> void:
 	display_mods()
 	
-	if ModManager.mod_data.size() == 1 and get_tree().get_nodes_in_group(&"mods")[0].errors.is_empty():
+		if ModManager.mods.size() > 0:
 		selected = 0
 		_on_run_mod_pressed()
 		return
